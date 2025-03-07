@@ -1,46 +1,19 @@
 Welcome to the rag-data-ingestion-pipeline wiki!
 
-# RAG Data Ingestion Pipeline
+RAG Data Ingestion Pipeline for Large-Scale ML Workloads
 
-## Overview
-This project implements a Retrieval Augmented Generation (RAG) data ingestion pipeline** using Ray, OpenSearch, and PostgreSQL with pgvector for large-scale ML workloads.
+This repository contains a scalable and modular pipeline for ingesting large-scale datasets into vector databases to power Retrieval-Augmented Generation (RAG) applications.
 
-## Project Structure:
+Key Features
 
-```
-rag-data-ingestion-pipeline/
-│-- data/
-│   │-- raw/
-│   │   ├── data.jsonl
-│   │-- processed/
-│   │   ├── data.parquet
-│-- src/
-│   │-- convert.py  # Converts JSONL to Parquet
-│   │-- embeddings.py  # Handles embedding generation with Ray
-│   │-- opensearch_store.py  # Stores embeddings in OpenSearch
-│   │-- pgvector_store.py  # Stores embeddings in PostgreSQL
-│   │-- pipeline.py  # Main script to run ingestion pipeline
-│-- requirements.txt  # Python dependencies
-│-- README.md
-```
+✅ Efficient Vector Embedding Generation using Ray for parallel processing
+✅ Storage in OpenSearch (HNSW) for fast approximate nearest neighbor (ANN) search
+✅ Storage in PostgreSQL with pgvector for exact k-NN retrieval
+✅ ETL Pipeline for processing millions of records
+✅ Optimized for Large-Scale ML Workloads
 
-## Features
-- Efficient embedding generation using distributed processing
-- Storage in OpenSearch for ANN retrieval
-- Storage in PostgreSQL with pgvector for k-NN searches
-
-## Setup
-### 1. Install dependencies
-```
-pip install -r requirements.txt
-```
-### 2. Convert Data
-```
-python src/convert.py
-```
-### 3. Run Ingestion Pipeline
-```
-python src/pipeline.py
-```
-
-
+🔗 How to Use:
+	1.	Convert raw data (JSONL) to Parquet format
+	2.	Generate vector embeddings using Ray
+	3.	Store embeddings in OpenSearch & PostgreSQL (pgvector)
+	4.	Query for contextual document retrieval in RAG workflows
